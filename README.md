@@ -1,7 +1,7 @@
 ---
-# CKAD LAB REPO
+# Age of Containers/Kubernetes LAB REPO ( AoCK)
 
-Welcome to the hands-on lab repository for the **CKAD** Training. This training is structured over 4 days and contains a series of practical labs to help you master Kubernetes cluster operations to meet CKAD Objective.
+Welcome to the hands-on lab repository for the **AoCK** Training. This training is structured over 3 days and contains a series of practical labs to help you master Kubernetes cluster operations to meet CKAD/CKA Objective.
 
 ---
 
@@ -104,7 +104,7 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 >> www.steven.com.my
 
 ---
-### ✅  CKAD Container Labs
+### ✅  Container Labs
 
 1. [Lab1 - Running and managing Docker containers and images](./c-labs/1-running_containers/README.md)
 2. [Lab2 - Changing images](./c-labs/2-changing_images/README.md)
@@ -116,7 +116,7 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 
 
 --- 
-### ✅ CKAD Kubernetes Labs
+### ✅ Kubernetes Labs
 1. [Lab 7 – Pods](./k-labs/lab7/README.md)
 2. [Lab 8 – Liveness Probes, ReplicationController, ReplicaSet](./k-labs/lab8/README.md)
 3. [Lab 9 – Services, LoadBalancer, Ingress](./k-labs/lab9/README.md)
@@ -138,7 +138,3 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 [![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg)](https://www.digitalocean.com/?refcode=365040451555&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
 
 ---
-
-
-
-
