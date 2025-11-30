@@ -58,11 +58,11 @@ ssh droot@ssh.stuXX.steven.asia
 
 | Student No  | SSH Host                        | Assigned Student   |
 | ------------ | -----------------------------  | ------------------ |
-| stu01        | `droot@ssh.stu01.steven.asia`  | XXXX       |
-| stu02        | `droot@ssh.stu02.steven.asia`  | XXXX       |
-| stu03        | `droot@ssh.stu03.steven.asia`  | XXXX       |
-| stu04        | `droot@ssh.stu04.steven.asia`  | XXXX       |
-| stu05        | `droot@ssh.stu05.steven.asia`  | XXXX       |
+| stu01        | `droot@ssh.stu01.steven.asia`  | Steven       |
+| stu02        | `droot@ssh.stu02.steven.asia`  | Hasvini Supramaniam      |
+| stu03        | `droot@ssh.stu03.steven.asia`  | Liew Wei Xian    |
+| stu04        | `droot@ssh.stu04.steven.asia`  | Mohd Jawad Bin Mohd Jamil     |
+| stu05        | `droot@ssh.stu05.steven.asia`  | Murugesan Kumaran     |
 | stu06        | `droot@ssh.stu06.steven.asia`  | XXXX       |
 | stu07        | `droot@ssh.stu07.steven.asia`  | XXXX       |
 
