@@ -19,7 +19,6 @@ This is one of the most important labs in CKAD.
 Understanding Service types & Ingress is **mandatory** in the exam:
 
 * ClusterIP → internal service routing
-* NodePort → node-level exposure
 * LoadBalancer → cloud exposure
 * Ingress → HTTP routing, host rules, path-based routing
 * Testing with temporary debug Pods
