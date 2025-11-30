@@ -9,8 +9,8 @@ metadata:
    kubernetes.io/ingress.class: addon-http-application-routing
 spec:
   rules:
-    # Change to rb.<azure_dns> 
-  - host: rb.03390d51bfc64fa188d4.eastasia.aksapp.io
+
+  - host: rb.apps.stuXX.steven.asia
     http:
       paths:
       - path: /blue
@@ -21,8 +21,8 @@ spec:
             port: 
               number: 80
               
-    # Change to rb.<azure_dns>           
-  - host: rb.03390d51bfc64fa188d4.eastasia.aksapp.io
+        
+  - host: rb.apps.stuXX.steven.asia
     http:          
       paths:
       - path: /red

@@ -255,6 +255,8 @@ kubectl apply -f kubia-blue-rc.yaml
 ```
 
 ### Step 1A: Edit Ingress Host
+* Edit the file *kubia-rb-ingress.yaml*
+* Change the XX to your student number
 
 Edit:
 
@@ -288,7 +290,6 @@ http://rb.apps.stuXX.steven.asia/blue
 # 🔑 Key Takeaways for CKAD
 
 * ClusterIP is default and internal-only.
-* NodePort exposes services on every node.
 * LoadBalancer integrates with cloud providers.
 * Ingress enables HTTP routing using DNS, host rules, and paths.
 * Jump Pods are essential for networking tests.
