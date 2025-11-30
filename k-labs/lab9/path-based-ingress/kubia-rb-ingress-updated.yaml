@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kubiaredblue
+  namespace: redblue
+spec:
+  ingressClassName: nginx
+  rules:
+      # Change to x to your student ID ( number ) 
+  - host: rb.apps.stuXX.steven.asia
+    http:
+      paths:
+      - path: /blue
+        pathType: Prefix
+        backend:
+          service:
+            name: kubiablue
+            port: 
+              number: 80
+      - path: /red
+        pathType: Prefix
+        backend:
+          service:
+            name: kubiared
+            port: 
+              number: 80 
