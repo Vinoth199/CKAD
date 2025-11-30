@@ -1,327 +1,298 @@
-# Exercise 9A: Working with Services (ClusterIP)
 
 
+# Exercise 9: Kubernetes Services & Ingress 
 
-In this exercise, you’ll create ClusterIP Services and verify Pod-to-Service communication using a dedicated "jump" Pod.
+This lab covers the full spectrum of Kubernetes service exposure mechanisms:
+
+* ClusterIP
+* NodePort
+* LoadBalancer
+* Ingress (host-based & path-based)
+* Multi-tier frontend/backend app deployment
+
+This is one of the most important labs in CKAD.
 
 ---
 
 ### 🎯 Why This Matters for CKAD
 
-Services are **critical** in Kubernetes. You must know how to:
+Understanding Service types & Ingress is **mandatory** in the exam:
 
-* Expose Pods internally using ClusterIP
-* Resolve Services using DNS (`curl kubia`)
-* Understand the difference between Pod IP vs Service IP
-* Test connectivity using `kubectl exec`
-* Work with temporary debug Pods
+* ClusterIP → internal service routing
+* NodePort → node-level exposure
+* LoadBalancer → cloud exposure
+* Ingress → HTTP routing, host rules, path-based routing
+* Testing with temporary debug Pods
 
-If you can’t reason about Services quickly, many CKAD networking tasks will fall apart.
+You’ll use these skills across almost all real-world clusters.
 
 ---
 
-# Step 1: Create Service + Pods
+# **Lab 9A — ClusterIP Service + API Service**
 
-1. **Create the Service and backend Pods.**
+### Step 1: Create Service + Pods
 
-```bash
+```sh
 kubectl create -f kubia-svc.yaml
 kubectl create -f kubia.yaml
 kubectl create -f jump_tool_pod.yaml
 ```
 
-2. **List Services.**
+Check resources:
 
-```bash
+```sh
 kubectl get svc
-```
-
-3. **List Pods with IPs (critical for testing).**
-
-```bash
 kubectl get pods -o wide
+# note the Pod IPs
 ```
 
-➡️ Note the Pod IPs for `kubia-xxxx`.
+### Step 2: Test Access from jump Pod
 
----
-
-# Step 2: Test Access From Jump Pod
-
-1. **Open a shell inside the jump Pod.**
-
-```bash
+```sh
 kubectl exec -it jump1 -- sh
-```
 
-2. **Access the Pod directly (Pod IP).**
-
-```sh
-# curl <ip_kubia_pod>:8080
-```
-
-3. **Access the Service using Service ClusterIP.**
-
-```sh
-# curl <ip_kubia_service>
-```
-
-4. **Access the Service via DNS.**
-
-```sh
+# curl <ip_of_kubia_pod>:8080
+# curl <kubia_service_clusterip>
 # curl kubia
+
 # exit
 ```
 
----
+### Step 3: Create API Service
 
-# Step 3: Create the API Service + Test
-
-1. **Deploy ClusterIP Service for API.**
-
-```bash
+```sh
 kubectl create -f kubia-api-svc.yaml
-```
-
-2. **Check Service IP.**
-
-```bash
 kubectl get svc -o wide
+# note ClusterIP of kubia-api
 ```
 
-3. **Enter jump Pod to test DNS + IP.**
+Test API Service:
 
-```bash
+```sh
 kubectl exec -it jump1 -- sh
+
 # curl kubia-api
-# curl <ip_kubia_api_service>
+# curl <kubia_api_clusterip>
+
 # exit
 ```
 
 ---
 
-### CKAD Connection
+# **Lab 9B — LoadBalancer Service**
 
-This step covers **core exam networking**:
+### Step 1: Create LB Service
 
-* Pod IP vs ClusterIP
-* DNS-based service discovery
-* Using debug Pods to test connectivity
-* Service routing consistency across replicas
-
-Master this and you’ll handle most exam networking questions cleanly.
-
----
-
-# Exercise 9B: LoadBalancer Service
-
-
-
-LoadBalancer exposes a Service externally using a cloud provider’s load balancer.
-
----
-
-### 🎯 Why This Matters for CKAD
-
-You won’t always deploy LoadBalancer Services in the exam, but you MUST understand:
-
-* External IP provisioning
-* How to test external access
-* Difference between NodePort, ClusterIP, LoadBalancer
-
-This is foundational Kubernetes networking knowledge.
-
----
-
-# Step: Create and Test LoadBalancer Service
-
-1. **Create the LoadBalancer Service.**
-
-```bash
+```sh
 kubectl create -f kubia-svc-loadbalancer.yaml
-```
-
-2. **Check the external IP.**
-
-```bash
 kubectl get svc
 ```
 
-➡️ On DigitalOcean, EXTERNAL-IP may show **pending**.
-Re-run the command until an IP is assigned.
+If EXTERNAL-IP is pending, wait a few minutes.
 
-3. **Test using curl.**
+### Step 2: Test
 
-```bash
-curl http://<External_IP>
+```sh
+curl http://<external_ip>
 ```
 
 ---
 
-# **⚠️ Important Cleanup Before Continuing**
+# **Lab 9CA — Frontend + Backend Application Deployment (Services)**
 
-DigitalOcean only allows **1 public IP**.
-You MUST delete the LB + workloads before continuing.
+This creates a two-tier voting application.
 
-```bash
+### Step 1: Deploy Backend
+
+```sh
+kubectl apply -f backend-vote.yaml
+kubectl get pod
+
+kubectl apply -f backend-service.yaml
 kubectl get svc
-kubectl delete -f kubia-svc-loadbalancer.yaml
-kubectl delete -f kubia.yaml
-kubectl delete -f kubia-svc.yaml
 ```
 
----
+### Step 2: Deploy Frontend
 
-# Exercise 9C: Ingress, Nginx Controller & Multi-Service Routing
+```sh
+kubectl apply -f frontend-vote.yaml
+kubectl get pod
 
-
-
-In this exercise, you deploy two applications, install the Nginx Ingress Controller, and expose both apps under different hostnames using a single public IP.
-
----
-
-### 🎯 Why This Matters for CKAD
-
-Ingress is **heavily tested** in CKAD.
-You must be comfortable with:
-
-* Ingress rules
-* Host-based routing
-* Nginx Ingress Controller
-* DNS hostnames → backend Services
-* `kubectl apply` and verification
-
-Ingress consolidates external traffic onto one public IP — a core real-world skill.
-
----
-
-# Step 1: Deploy Two Hello-World Apps
-
-```bash
-kubectl create -f hello-kubernetes-first.yaml
-kubectl create -f hello-kubernetes-second.yaml
-```
-
-Check Services:
-
-```bash
+kubectl apply -f frontend-service.yaml
 kubectl get svc
-kubectl get pods
 ```
 
-Each App has its own Service and its own `MESSAGE` environment variable.
+Browse the **frontend-vote** External IP.
+
+> ⚠️ Before doing Ingress labs, delete the LoadBalancer service to free the external IP.
 
 ---
 
-# Step 2: Install the Kubernetes Nginx Ingress Controller (via Helm)
+# **Lab 9CB — Ingress (Host-based Routing)**
 
-1. **Install Helm:**
+Make sure your Nginx Ingress Controller is running.
 
-```bash
-sudo snap install helm --classic
+### Step 1: Verify Ingress Controller
+
+```sh
+kubectl get all -n ingress-nginx
+kubectl get svc ingress-nginx-controller -n ingress-nginx
+# note the Public IPv4
 ```
 
-2. **Fix kubeconfig permissions:**
+### Step 2: Verify DNS Mapping
 
-```bash
-chmod 600 /home/${USER}/.kube/config
+```sh
+dig rb.apps.stuXX.steven.asia
+dig app1.apps.stuXX.steven.asia
+dig app2.apps.stuXX.steven.asia
 ```
 
-3. **Add and update the repo:**
-
-```bash
-helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
-helm repo update
-```
-
-4. **Install Nginx Ingress Controller:**
-
-```bash
-helm install nginx-ingress ingress-nginx/ingress-nginx \
-  --set controller.publishService.enabled=true
-```
-
-5. **Watch the controller’s LoadBalancer IP.**
-
-```bash
-kubectl --namespace default get services -o wide -w nginx-ingress-ingress-nginx-controller
-```
-
-➡️ When the EXTERNAL-IP appears, send it to Steven.
-
-Press **CTRL+C** to stop watching.
+Proceed only when dig returns **NOERROR**.
 
 ---
 
-### CKAD Connection
+## **Deploy Ingress for app1**
 
-Knowing how Ingress Controllers work forms the basis for:
+```sh
+cd ./ingress/app1/
 
-* Multi-service routing
-* TLS termination
-* Host + path matching
-* Debugging 404s, bad backend configs
+kubectl apply -f app1-namespace.yaml
+kubectl get ns
 
-This is one of the highest-value networking topics.
+kubectl apply -f app1-backend-service.yaml
+kubectl apply -f app1-backend-vote.yaml
+kubectl apply -f app1-frontend-service.yaml
+kubectl apply -f app1-frontend-vote.yaml
 
----
-
-# Step 3: Edit the Ingress Definition
-
-Modify `hello-kubernetes-ingress.yaml`:
-
-* Update:
-
-```
-- host: kub1.stuXXX.trainocate.cloud
+kubectl get pod -n app1
+kubectl get svc -n app1
 ```
 
-* And:
+### Edit `app1-ingress.yaml`
+
+Change:
 
 ```
-- host: kub2.stuXXX.trainocate.cloud
+- host: app1.apps.stuXX.steven.asia
 ```
 
-Replace `stuXXX` with your assigned student number.
+Apply:
 
----
-
-# Step 4: Deploy the Ingress Resource
-
-```bash
-kubectl apply -f hello-kubernetes-ingress.yaml
-kubectl get ingress
-```
-
-Ignore:
-
-```
-Warning: annotation "kubernetes.io/ingress.class" is deprecated
+```sh
+kubectl apply -f app1-ingress.yaml
+kubectl get ingress -n app1
 ```
 
 ---
 
-# Step 5: Test Access Using Domain Names
+## **Deploy Ingress for app2**
 
-Browse to:
+```sh
+cd ./ingress/app2/
+
+kubectl apply -f app2-namespace.yaml
+kubectl get ns
+
+kubectl apply -f app2-backend-service.yaml
+kubectl apply -f app2-backend-vote.yaml
+kubectl apply -f app2-frontend-service.yaml
+kubectl apply -f app2-frontend-vote.yaml
+
+kubectl get pod -n app2
+kubectl get svc -n app2
+```
+
+### Edit `app2-ingress.yaml`
 
 ```
-http://kub1.stuXXX.trainocate.cloud
-http://kub2.stuXXX.trainocate.cloud
+- host: app2.apps.stuXX.steven.asia
 ```
 
-Each host should route to its respective backend service.
+Apply:
+
+```sh
+kubectl apply -f app2-ingress.yaml
+kubectl get ingress -n app2
+```
+
+---
+
+## **Verify Both Ingresses**
+
+```sh
+kubectl get ingress -n app1
+kubectl get ingress -n app2
+```
+
+Both must have the **same External IP**.
+
+Browse:
+
+```
+http://app1.apps.stuXX.steven.asia
+http://app2.apps.stuXX.steven.asia
+```
+
+---
+
+# **Lab 9CC — Ingress (Path-based Routing)**
+
+Deploy a single Ingress routing traffic to `/red` and `/blue`.
+
+### Step 1: Deploy Red/Blue Apps
+
+```sh
+cd ../../path-based-ingress
+
+kubectl apply -f redblue-namespace.yaml
+
+kubectl apply -f kubia-red-svc.yaml
+kubectl apply -f kubia-red-rc.yaml
+
+kubectl apply -f kubia-blue-svc.yaml
+kubectl apply -f kubia-blue-rc.yaml
+```
+
+### Step 1A: Edit Ingress Host
+
+Edit:
+
+```
+- host: rb.apps.stuXX.steven.asia
+```
+
+Apply:
+
+```sh
+kubectl apply -f kubia-rb-ingress-updated.yaml
+```
+
+### Step 2: Validate
+
+```sh
+kubectl get all -n redblue
+kubectl get ingress -n redblue
+kubectl describe ingress kubiaredblue -n redblue
+```
+
+Browse:
+
+```
+http://rb.apps.stuXX.steven.asia/red
+http://rb.apps.stuXX.steven.asia/blue
+```
 
 ---
 
 # 🔑 Key Takeaways for CKAD
 
-* ClusterIP Services provide stable internal access to Pods.
-* DNS-based service discovery (`curl <service-name>`) is essential.
-* LoadBalancer Services rely on cloud provider integration.
-* Ingress allows multiple apps to share one public IP using host/path rules.
-* Nginx Ingress Controller is the most common exam scenario.
-* Debug Pods (like `jump1`) are your main tool for verifying connectivity.
-* Always clean up cloud LoadBalancers to avoid quota/IP exhaustion.
+* ClusterIP is default and internal-only.
+* NodePort exposes services on every node.
+* LoadBalancer integrates with cloud providers.
+* Ingress enables HTTP routing using DNS, host rules, and paths.
+* Jump Pods are essential for networking tests.
+* Multi-tier apps demonstrate real-world service chaining.
+* Path-based ingress is heavily used in microservice architectures.
 
 ---
