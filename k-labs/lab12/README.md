@@ -1,144 +1,318 @@
-# Lab12A
-# Step 
-Using Deployments for updating apps declaratively <br>
-Open up 2 terminal connection to Linx <br>
 
-Perform these steps on terminal 1 <br>
-```sh
 
+# Exercise 12A: Declarative App Updates with Deployments
+
+
+
+Deployments allow you to perform controlled, declarative updates to your applications. In this lab, you will deploy version 1 of an application, view rollout history, and update the image to version 2 — all while observing live traffic via a jump Pod.
+
+---
+
+### 🎯 Why This Matters for CKAD
+
+You must be comfortable with:
+
+* Deployment rollout strategy
+* `kubectl set image`
+* Rollout history & revision tracking
+* Observing ReplicaSets created per revision
+* Traffic shifting during updates
+
+Deployment rollouts are **high-frequency exam topics**.
+
+---
+
+# Step 1: Create the Deployment and Service (Terminal 1)
+
+1. **Review the manifest.**
+
+```bash
 cat kubia-deployment-and-service-v1.yaml
+```
 
+2. **Create the Deployment + Service with revision recording.**
+
+```bash
 kubectl create -f kubia-deployment-and-service-v1.yaml --record
- # Be sure to include the --record command-line option when creating it.
- # This records the command in the revision history, which will be useful later.
- # you can ignore the warning of deprecated 
+```
 
+> `--record` adds the command to Deployment history (used later).
+
+3. **Check Service and Deployment.**
+
+```bash
 kubectl get svc kubia
-
 kubectl get deployment kubia
-
 kubectl describe deployment kubia
+```
 
+4. **Verify rollout status.**
+
+```bash
 kubectl rollout status deployment kubia
+```
 
+5. **Check rollout history and ReplicaSets.**
+
+```bash
 kubectl rollout history deployment kubia
-
 kubectl get pod
-
 kubectl get replicasets
 ```
 
-Perform these steps on terminal 2 <br>
-we will use a jump Pod to perform curl to service kubia to access the deployment <br>
-```sh
-  kubectl exec -it jump1 -- sh
+---
 
-  # while true; do curl http://kubia; echo ; sleep 5 ;  done
+# Step 2: Start Continuous Traffic Checks (Terminal 2)
+
+Traffic will hit the Service, making Deployment updates visible.
+
+```bash
+kubectl exec -it jump1 -- sh
+# while true; do curl http://kubia; echo ; sleep 5; done
 ```
 
-Perform these steps on terminal 1 <br>
-```sh
+You should see the app repeatedly printing its version (v1).
+
+---
+
+# Step 3: Update the App from v1 → v2 (Terminal 1)
+
+1. **Trigger the update.**
+
+```bash
 kubectl set image deployment kubia nodejs=stv707/kubia:v2 --record
- # this will perform the update from v1 to v2 of the app
+```
 
+2. **Check new revision.**
+
+```bash
 kubectl rollout history deployment kubia
-
 kubectl get rs
+```
 
-# Monitor terminal 2 , for change in app from v1 to v2
-``` 
+3. **Observe Terminal 2.**
+   It will gradually show **v2 responses**, proving rolling update behavior.
 
-# Lab12B
-# Step
-Rolling back a deployment<br>
-Make sure Terminal 2 still running the while loop <br>
+---
 
-```sh
+# Exercise 12B: Rolling Back a Deployment
+
+Now you will intentionally deploy a **broken version** (v3), observe errors, and roll back to healthy versions.
+
+---
+
+### 🎯 Why This Matters for CKAD
+
+Rollback workflow is *mandatory* CKAD knowledge:
+
+* Failed rollout detection
+* Rollback to previous revision
+* Rollback to specific revision (`--to-revision`)
+* Watching ReplicaSet behavior during rollback
+
+---
+
+# Step 1: Deploy Broken Version (v3)
+
+Make sure Terminal 2’s while-loop is still running.
+
+```bash
 kubectl get pods
-
 kubectl set image deployment kubia nodejs=stv707/kubia:v3 --record
-
 kubectl rollout history deployment kubia
-
 kubectl get rs
- # At this point only 1 rs will report with 2 ready Pods
- # Observe the terminal 2 , the app should report "Some internal error has occurred!" after 5 cycle of curl hit
- # Wait until all pod responds with "Some internal error has occurred!" before moving to next command 
+```
 
+### Expected Behavior
+
+* Service traffic (Terminal 2) starts returning:
+  **"Some internal error has occurred!"**
+  (after a few curl cycles)
+
+Wait until **all Pods** return the error before continuing.
+
+---
+
+# Step 2: Roll Back to Previous Revision (v2)
+
+```bash
 kubectl rollout undo deployment kubia
- # this will undo the deployment of v3 and rolls back to v2 
- # Observe the terminal 2 , the app should report v2 is up and online
+```
 
-kubectl get rs 
- # v2 rs should report 2 pod ready 
+Terminal 2 should now show **v2** responses again.
 
+Validate:
+
+```bash
+kubectl get rs
 kubectl rollout history deployment kubia
+```
 
+---
+
+# Step 3: Roll Back to Revision 1 (v1)
+
+```bash
 kubectl rollout undo deployment kubia --to-revision=1
- # This will roll back to revision 1 (recorded deployment ) and Terminal 2 should show app is now v1 
 ```
 
-# Lab12C
-# Step 
- # Controlling rollout using MaxSurge and MaxUnavailable
-```sh 
- # Stop the while loop on terminal 2 and re-execute the while loop with sleep 1 
- # while true; do curl http://kubia; echo ; sleep 1 ;  done
+Terminal 2 should now show **v1** responses.
 
-kubectl delete deployments.apps kubia 
+---
 
-kubectl delete service kubia 
+# Exercise 12C: Controlling Rollouts with maxSurge & maxUnavailable
 
-kubectl apply -f kubia-deployment-and-service-v1.yaml --record 
- 
- # You should see v1 app kubia running 2 pod on Terminal 2 
+---
 
+### 🎯 Why This Matters for CKAD
 
+These settings define how aggressively a Deployment updates Pods:
+
+| Field              | Meaning                                                      |
+| ------------------ | ------------------------------------------------------------ |
+| **maxSurge**       | How many *extra* Pods may be created beyond desired replicas |
+| **maxUnavailable** | How many Pods can be taken offline during update             |
+
+You must understand these for rollout tuning and troubleshooting.
+
+---
+
+# Step 1: Reset Everything
+
+Stop the Terminal 2 loop and restart it with faster curl:
+
+Terminal 2:
+
+```bash
+while true; do curl http://kubia; echo; sleep 1; done
+```
+
+Terminal 1:
+
+```bash
+kubectl delete deployments.apps kubia
+kubectl delete service kubia
+```
+
+Recreate version 1:
+
+```bash
+kubectl apply -f kubia-deployment-and-service-v1.yaml --record
+```
+
+Terminal 2 should show **v1** output.
+
+---
+
+# Step 2: Apply Deployment with Custom Rollout Settings (v4)
+
+```bash
 sleep 10 && kubectl apply -f kubia-deployment-maxset-v4.yaml
-
-# go to terminal 2 and observe the update from v1 to v4 will follow maxsurge and maxUnavailable
-# Maxsurge will only bring 1 extra pod at a time
-# maxUnavailable will only make maximum 1 old pod unavailable at one time
-
 ```
 
-# Lab12D
-# Step 
-Blocking rollouts with readinessProbe<br>
-Make sure Terminal 2 still running the while loop<br>
-```sh
-kubectl delete deployments.apps kubia 
+Watch Terminal 2 carefully:
 
-kubectl delete service kubia 
+* **Only 1 extra Pod** will come up at a time (maxSurge=1)
+* **Only 1 old Pod** becomes unavailable at a time (maxUnavailable=1)
 
-kubectl apply -f kubia-deployment-and-service-v1.yaml 
+This demonstrates controlled rolling updates.
 
-# Go to terminal 2 and stop the while loop and rerun 
-# You should see v1 of the app
+---
 
+# Exercise 12D: Blocking Rollouts with readinessProbe
+
+A failing readinessProbe prevents Deployment rollout from completing.
+
+---
+
+### 🎯 Why This Matters for CKAD
+
+Kubernetes **never sends traffic** to Pods that fail readiness probes.
+A Deployment will **stall** the rollout if Pods are unready.
+This is a core troubleshooting scenario in CKAD.
+
+---
+
+# Step 1: Reset and Deploy v1 Again
+
+```bash
+kubectl delete deployments.apps kubia
+kubectl delete service kubia
+kubectl apply -f kubia-deployment-and-service-v1.yaml
+```
+
+Restart Terminal 2 loop and confirm v1 output.
+
+---
+
+# Step 2: Deploy Buggy v3 with Failing Readiness Probe
+
+Review the manifest:
+
+```bash
 cat kubia-deployment-v3-with-readinesscheck.yaml
-
-kubectl apply -f kubia-deployment-v3-with-readinesscheck.yaml
-
-kubectl rollout status deployment kubia
-# control+c after you observe 
-
-kubectl get pods
-# shoud have 3 pod, but only 2 are in ready state, the 3rd pod are performing rediness probe which fails
-
-kubectl describe deployments.apps kubia
-# Obeserve the rediness probe ( will indicate it fails because v3 container images have bug)
-
-kubectl rollout undo deployment kubia
-
-kubectl rollout status deployment kubia
-
-kubectl get pods
-# one of the kubia pod should terminate
-
-kubectl delete -f kubia-deployment-and-service-v1.yaml
-
 ```
-You can control+c on terminal 2 to stop the while loop and issue exit.
 
-END
+Apply:
+
+```bash
+kubectl apply -f kubia-deployment-v3-with-readinesscheck.yaml
+kubectl rollout status deployment kubia
+# (control+c after observing stuck rollout)
+```
+
+Check Pods:
+
+```bash
+kubectl get pods
+```
+
+You should see:
+
+* 3 Pods total
+* Only **2 READY** — the 3rd failing readinessProbe
+* Deployment stuck in progressing state
+
+Describe:
+
+```bash
+kubectl describe deployments.apps kubia
+```
+
+You will see readiness failures due to the deliberate v3 bug.
+
+---
+
+# Step 3: Undo the Bad Rollout
+
+```bash
+kubectl rollout undo deployment kubia
+kubectl rollout status deployment kubia
+kubectl get pods
+```
+
+One faulty Pod should be terminated, restoring the Deployment.
+
+---
+
+# Cleanup
+
+```bash
+kubectl delete -f kubia-deployment-and-service-v1.yaml
+```
+
+Then you may stop Terminal 2 loop.
+
+---
+
+# 🔑 Key Takeaways for CKAD
+
+* Deployments provide declarative app updates with rollback support.
+* `kubectl set image` + `--record` is fundamental for rollout tracking.
+* ReplicaSets store Deployment revision history.
+* `kubectl rollout undo` is essential for reverting bad releases.
+* maxSurge & maxUnavailable control rollout behavior.
+* readinessProbe failures **block rollouts** and prevent traffic routing.
+* Terminal-based continuous curl testing is the best way to visualize updates.
+
+---
