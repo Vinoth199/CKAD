@@ -104,8 +104,6 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 >> www.steven.com.my
 
 ---
-
-
 ### ✅  CKAD Container Labs
 
 1. [Lab1 - Running and managing Docker containers and images](./c-labs/1-running_containers/README.md)
