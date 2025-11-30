@@ -106,19 +106,28 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 ---
 
 
-### CKAD Container Labs
+### ✅  CKAD Container Labs
 
-1. [Running and managing Docker containers and images](https://github.com/stv707/ckad_lab/blob/main/c-labs/1-running_containers/README.md)
-2. [Changing images](https://github.com/stv707/ckad_lab/blob/main/c-labs/2-changing_images/README.md)
-3. [Building your own images](https://github.com/stv707/ckad_lab/blob/main/c-labs/3-building_images/README.md)
-4. [Sharing images](https://github.com/stv707/ckad_lab/blob/main/c-labs/4-sharing_images/README.md)
-5. [Volumes](https://github.com/stv707/ckad_lab/blob/main/c-labs/5-volumes/README.md)
-6. [Networking](https://github.com/stv707/ckad_lab/blob/main/c-labs/6-networking/README.md)
-7. [Docker-Compose](https://github.com/stv707/ckad_lab/blob/main/c-labs/7-docker-compose/README.md)
+1. [Running and managing Docker containers and images](./c-labs/1-running_containers/readme.md)
+2. [Changing images](./c-labs/2-changing_images/readme.md)
+3. [Building your own images](./c-labs/3-building_images/readme.md)
+4. [Sharing images](./c-labs/4-sharing_images/readme.md)
+5. [Volumes](./c-labs/5-volumes/readme.md)
+6. [Networking](./c-labs/6-networking/readme.md)
+7. [Docker-Compose](./c-labs/7-docker-compose/readme.md)
+
 
 --- 
-### CKAD Kubernetes Labs
-1. All labs are in k-labs 
+### ✅ CKAD Kubernetes Labs
+1. [Lab 7 – Pods](./k-labs/lab7/readme.md)
+2. [Lab 8 – Liveness Probes, ReplicationController, ReplicaSet](./k-labs/lab8/readme.md)
+3. [Lab 9 – Services, LoadBalancer, Ingress](./k-labs/lab9/readme.md)
+4. [Lab 10 – ConfigMaps & Secrets](./k-labs/lab10/readme.md)
+5. [Lab 11 – Volumes (emptyDir, hostPath, PVC/PV)](./k-labs/lab11/readme.md)
+6. [Lab 12 – Deployments, Rollouts & Rollbacks](./k-labs/lab12/readme.md)
+7. [Lab 13 – Installing Apps Using Helm](./k-labs/lab13/readme.md)
+8. [Lab 14 – Troubleshooting Kubernetes Applications](./k-labs/lab14/readme.md)
+
 
 
 ---
@@ -131,3 +140,7 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 [![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg)](https://www.digitalocean.com/?refcode=365040451555&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
 
 ---
+
+
+
+
