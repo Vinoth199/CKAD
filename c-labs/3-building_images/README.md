@@ -1,4 +1,4 @@
-# Exercise 3: Building Python Application Images (CKAD Edition)
+# Exercise 3: Building Python Application Images 
 
 In the last lab, we customized an existing image. Now, we'll dive into the most common and important task for a developer: building a completely new image to run your own application. This is the core skill of "containerizing" an application.
 

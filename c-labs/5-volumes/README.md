@@ -1,4 +1,4 @@
-# Exercise 5: Managing Data with Volumes (CKAD Edition)
+# Exercise 5: Managing Data with Volumes 
 
 By default, containers are designed to be stateless and ephemeral. This means any data written inside a container's filesystem will be lost when the container stops, restarts, or is removed. For real-world applications (like databases, logging services, or apps that store user uploads), this is a significant problem.
 

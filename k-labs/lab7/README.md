@@ -1,4 +1,4 @@
-# Exercise 7: Working with Pods (CKAD Edition)
+# Exercise 7: Working with Pods 
 
 Pods are the smallest deployable objects in Kubernetes. In this lab, you'll create single-container Pods, multi-container Pods (init + sidecar), and test basic inter-Pod communication.
 

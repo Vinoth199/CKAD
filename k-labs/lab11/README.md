@@ -1,5 +1,5 @@
 
-# Exercise 11A: emptyDir Volume (CKAD Edition)
+# Exercise 11A: emptyDir Volume 
 
 An `emptyDir` volume provides scratch space shared across multiple containers within the same Pod. In this lab, two containers exchange data via a shared emptyDir.
 
@@ -85,7 +85,7 @@ kubectl delete --force pod fortune
 
 ---
 
-# Exercise 11B: hostPath Volume (CKAD Edition)
+# Exercise 11B: hostPath Volume 
 
 A `hostPath` volume mounts a directory **from the worker node's filesystem** into a Pod. Each node’s local data is independent — this is not shared storage.
 
@@ -245,7 +245,7 @@ This prepares you for StatefulSet + PV/PVC exam tasks.
 
 ---
 
-# Exercise 11C: Dynamic Provisioning of PersistentVolumes (CKAD Edition)
+# Exercise 11C: Dynamic Provisioning of PersistentVolumes 
 
 Dynamic provisioning allows PVCs to automatically create PVs using a **StorageClass**. This is the default method for cloud Kubernetes clusters.
 

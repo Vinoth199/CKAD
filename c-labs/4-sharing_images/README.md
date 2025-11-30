@@ -1,4 +1,4 @@
-# Exercise 4: Sharing Images with a Registry (CKAD Edition)
+# Exercise 4: Sharing Images with a Registry 
 
 In the previous labs, you built a custom application image on your local machine. But how do you get that image onto a Kubernetes cluster? You need a **Container Registry**.
 

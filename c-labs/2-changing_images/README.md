@@ -1,4 +1,4 @@
-# Exercise 2: Creating Custom Images (CKAD Edition)
+# Exercise 2: Creating Custom Images 
 
 In the last exercise, we used a pre-built `nginx` image. But what if you need to add your own tools, files, or application code to an image? In this lab, we'll learn how to create custom images.
 

@@ -1,5 +1,5 @@
 
-# Exercise 13A: Installing a Containerized Application Using Helm (CKAD Edition)
+# Exercise 13A: Installing a Containerized Application Using Helm 
 
 
 

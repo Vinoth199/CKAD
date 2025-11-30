@@ -1,4 +1,4 @@
-# Exercise 7: Orchestrating Multi-Container Applications with Docker Compose (CKAD Edition)
+# Exercise 7: Orchestrating Multi-Container Applications with Docker Compose 
 
 So far, we've focused on single containers. However, most real-world applications consist of multiple interconnected services (e.g., a web application, a database, a cache, a message queue). Managing these individually with `docker run` can quickly become cumbersome. **Docker Compose** is a tool for defining and running multi-container Docker applications. You define your entire application stack in a single `YAML` file, and then spin it up with a single command.
 

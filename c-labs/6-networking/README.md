@@ -1,4 +1,4 @@
-# Exercise 6: Networking Containers (CKAD Edition)
+# Exercise 6: Networking Containers 
 
 In distributed systems, applications need to communicate with each other. Docker provides powerful networking capabilities to isolate, connect, and expose your containers. Understanding these fundamental Docker concepts is critical for building and debugging applications in a Kubernetes environment.
 

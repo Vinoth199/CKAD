@@ -1,4 +1,4 @@
-# Exercise 14: Troubleshooting Kubernetes Applications (CKAD Edition)
+# Exercise 14: Troubleshooting Kubernetes Applications 
 
 
 Troubleshooting is an essential Kubernetes skill. In CKAD and real-world clusters, you must quickly diagnose why a Pod isn’t running, why workloads fail, or why resources behave incorrectly. This lab teaches you how to troubleshoot using only **kubectl**.

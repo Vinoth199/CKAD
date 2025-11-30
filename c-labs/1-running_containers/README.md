@@ -1,4 +1,4 @@
-# Exercise 1: Running Containers (CKAD Edition)
+# Exercise 1: Running Containers 
 
 This exercise covers the fundamentals of running containers. As a future Kubernetes developer, mastering this local workflow is essential for testing and debugging your applications before you ever write a line of YAML.
 

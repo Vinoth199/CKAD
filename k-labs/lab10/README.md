@@ -1,4 +1,4 @@
-# Exercise 10A: Working with ConfigMaps (CKAD Edition)
+# Exercise 10A: Working with ConfigMaps 
 
 ConfigMaps allow you to inject configuration values into your Pods without rebuilding images. In this lab, you’ll create ConfigMaps and mount them into Pods using environment variables.
 
@@ -79,7 +79,7 @@ This lab prepares you for exactly that.
 
 ---
 
-# Exercise 10B: ConfigMap Volumes (CKAD Edition)
+# Exercise 10B: ConfigMap Volumes 
 
 Now you’ll mount an entire ConfigMap as a volume—ideal when your app needs full config files (like nginx configs).
 
@@ -164,7 +164,7 @@ kubectl delete -f fortune-pod-configmap-volume.yaml
 
 ---
 
-# Exercise 10C: Working with Secrets + HTTPS Configuration (CKAD Edition)
+# Exercise 10C: Working with Secrets + HTTPS Configuration 
 
 Secrets store sensitive data such as TLS certificates, keys, and passwords. In this lab, you’ll create your own certificates and mount them into an NGINX Pod.
 

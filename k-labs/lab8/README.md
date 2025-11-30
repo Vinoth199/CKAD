@@ -1,6 +1,6 @@
 
 
-# Exercise 8A: Liveness Probes (CKAD Edition)
+# Exercise 8A: Liveness Probes 
 
 
 
@@ -86,7 +86,7 @@ kubectl delete -f kubia-liveness-probe-initial-delay.yaml
 
 ---
 
-# Exercise 8B: Managing ReplicationControllers (CKAD Edition)
+# Exercise 8B: Managing ReplicationControllers 
 
 ReplicationControllers (RCs) are legacy but still appear in exam-style questions. Their job: ensure a fixed number of Pod replicas are running.
 
@@ -147,7 +147,7 @@ This concept is the backbone of Deployments.
 
 ---
 
-# Exercise 8C: Labels & Updating Images (CKAD Edition)
+# Exercise 8C: Labels & Updating Images 
 
 Labels determine which Pods a controller manages. You’ll modify Pod labels and update the RC’s Pod template.
 
@@ -207,7 +207,7 @@ This verifies the controller rolled out Pods using the updated image.
 
 ---
 
-# Exercise 8D: Scaling ReplicationControllers (CKAD Edition)
+# Exercise 8D: Scaling ReplicationControllers 
 
 Scaling is a basic but essential concept.
 
@@ -268,7 +268,7 @@ Understanding controller behavior is essential for debugging mismatched label se
 
 ---
 
-# Exercise 8E: Managing ReplicaSets (CKAD Edition)
+# Exercise 8E: Managing ReplicaSets 
 
 ReplicaSets (RS) replaced ReplicationControllers and are part of Deployments.
 
