@@ -125,8 +125,8 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 4. [Lab 10 – ConfigMaps & Secrets](./k-labs/lab10/README.md)
 5. [Lab 11 – Volumes (emptyDir, hostPath, PVC/PV)](./k-labs/lab11/README.md)
 6. [Lab 12 – Deployments, Rollouts & Rollbacks](./k-labs/lab12/README.md)
-7. [Lab 13 – Installing Apps Using Helm](./k-labs/lab13/README.md)
-8. [Lab 14 – Troubleshooting Kubernetes Applications](./k-labs/lab14/README.md)
+7. [Lab 13 – Installing Apps Using Helm](./k-labs/lab13/readme.md)
+8. [Lab 14 – Troubleshooting Kubernetes Applications](./k-labs/lab14/readme.md)
 
 
 
