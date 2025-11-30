@@ -108,25 +108,25 @@ Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` 
 
 ### ✅  CKAD Container Labs
 
-1. [Running and managing Docker containers and images](./c-labs/1-running_containers/readme.md)
-2. [Changing images](./c-labs/2-changing_images/readme.md)
-3. [Building your own images](./c-labs/3-building_images/readme.md)
-4. [Sharing images](./c-labs/4-sharing_images/readme.md)
-5. [Volumes](./c-labs/5-volumes/readme.md)
-6. [Networking](./c-labs/6-networking/readme.md)
-7. [Docker-Compose](./c-labs/7-docker-compose/readme.md)
+1. [Lab1 - Running and managing Docker containers and images](./c-labs/1-running_containers/README.md)
+2. [Lab2 - Changing images](./c-labs/2-changing_images/README.md)
+3. [Lab3 - Building your own images](./c-labs/3-building_images/README.md)
+4. [Lab4 - Sharing images](./c-labs/4-sharing_images/README.md)
+5. [Lab5 - Volumes](./c-labs/5-volumes/README.md)
+6. [Lab6 - Networking](./c-labs/6-networking/README.md)
+7. [LabExtra - Docker-Compose](./c-labs/7-docker-compose/README.md)
 
 
 --- 
 ### ✅ CKAD Kubernetes Labs
-1. [Lab 7 – Pods](./k-labs/lab7/readme.md)
-2. [Lab 8 – Liveness Probes, ReplicationController, ReplicaSet](./k-labs/lab8/readme.md)
-3. [Lab 9 – Services, LoadBalancer, Ingress](./k-labs/lab9/readme.md)
-4. [Lab 10 – ConfigMaps & Secrets](./k-labs/lab10/readme.md)
-5. [Lab 11 – Volumes (emptyDir, hostPath, PVC/PV)](./k-labs/lab11/readme.md)
-6. [Lab 12 – Deployments, Rollouts & Rollbacks](./k-labs/lab12/readme.md)
-7. [Lab 13 – Installing Apps Using Helm](./k-labs/lab13/readme.md)
-8. [Lab 14 – Troubleshooting Kubernetes Applications](./k-labs/lab14/readme.md)
+1. [Lab 7 – Pods](./k-labs/lab7/README.md)
+2. [Lab 8 – Liveness Probes, ReplicationController, ReplicaSet](./k-labs/lab8/README.md)
+3. [Lab 9 – Services, LoadBalancer, Ingress](./k-labs/lab9/README.md)
+4. [Lab 10 – ConfigMaps & Secrets](./k-labs/lab10/README.md)
+5. [Lab 11 – Volumes (emptyDir, hostPath, PVC/PV)](./k-labs/lab11/README.md)
+6. [Lab 12 – Deployments, Rollouts & Rollbacks](./k-labs/lab12/README.md)
+7. [Lab 13 – Installing Apps Using Helm](./k-labs/lab13/README.md)
+8. [Lab 14 – Troubleshooting Kubernetes Applications](./k-labs/lab14/README.md)
 
 
 
