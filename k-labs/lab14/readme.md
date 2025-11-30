@@ -1,154 +1,229 @@
-# Lab 14 : Troubleshooting
+# Exercise 14: Troubleshooting Kubernetes Applications (CKAD Edition)
 
 
-# Troubleshooting your Kubernetes Applications using **kubectl**.
+Troubleshooting is an essential Kubernetes skill. In CKAD and real-world clusters, you must quickly diagnose why a Pod isn’t running, why workloads fail, or why resources behave incorrectly. This lab teaches you how to troubleshoot using only **kubectl**.
 
-[Checking the Events on a Pod](#checking-the-events-on-a-pod)</br>
-[Checking the Logs on a Pod](#checking-the-logs-on-a-pod)</br>
-[Retrieving the IP Address of a Pod](#retrieving-the-ip-address-of-a-pod)</br>
-[Connecting to a Pod](#connecting-to-a-pod)</br>
-[Things to Consider](#things-to-consider)</br>
-[Conclusion](#conclusion)</br>
+---
 
+### 🎯 Why This Matters for CKAD
 
-## Checking the Events on a Pod
+CKAD frequently tests your ability to:
 
-One of the most common issues I see on new Applications that are containerized is their inability to startup when running in a Kubernetes Cluster. The first thing I do is pull up the Events of the Pod.
+* Inspect events
+* Read logs
+* Enter Pods to debug
+* Retrieve Pod IPs
+* Diagnose startup failures
+* Understand Pod lifecycle
+
+These are **high-pressure exam tasks** — knowing these commands saves enormous time.
+
+---
+
+# Section 1: Checking Events on a Pod
+
+Events provide a chronological list of what Kubernetes did to the Pod — scheduling, image pulls, container starts, failures, restarts.
+
+### Step 1: Describe the Pod to See Events
 
 ```bash
 kubectl describe troubleshooting-deployment-66cb5b7547-b9wgk
 ```
 
-At the bottom of the output, you will see the latest events of the Pod being scheduled to a Node, pulling it's container image, and starting up.
+Scroll to the bottom to view **Events**:
 
-```console
+```
 Events:
   Type    Reason     Age   From                                Message
-  ----    ------     ----  ----                                -------
-  Normal  Scheduled  12m   default-scheduler                   Successfully assigned default/troubleshooting-deployment-7f5c7fb775-6xmjz to k8s-linuxpool1-11223344-0
-  Normal  Pulling    11m   kubelet, k8s-linuxpool1-11223344-0  Pulling image "starkfell/k8s-jumpbox"
-  Normal  Pulled     11m   kubelet, k8s-linuxpool1-11223344-0  Successfully pulled image "starkfell/k8s-jumpbox"
-  Normal  Created    11m   kubelet, k8s-linuxpool1-11223344-0  Created container troubleshooting
-  Normal  Started    11m   kubelet, k8s-linuxpool1-11223344-0  Started container troubleshooting
+  Normal  Scheduled  12m   default-scheduler                   Successfully assigned...
+  Normal  Pulling    11m   kubelet...                          Pulling image
+  Normal  Pulled     11m   kubelet...                          Successfully pulled
+  Normal  Created    11m   kubelet...                          Created container
+  Normal  Started    11m   kubelet...                          Started container
 ```
 
-</br>
+Events instantly reveal:
 
-You can also run the following command below to retrieve the latest events for all resources in the cluster.
+* Image pull issues
+* Scheduling failures
+* Permission problems
+* Readiness/liveness probe failures
+* Pod restarts
+
+---
+
+### Step 2: View the Latest Events Across the Entire Cluster
 
 ```bash
 kubectl get events
 ```
 
-Your output should look similar to what is shown below.
+Example:
 
-```console
-LAST SEEN   TYPE     REASON              OBJECT                                             MESSAGE
-15m         Normal   Scheduled           pod/troubleshooting-deployment-7f5c7fb775-6xmjz    Successfully assigned default/troubleshooting-deployment-7f5c7fb775-6xmjz to k8s-linuxpool1-11223344-0
-15m         Normal   Pulling             pod/troubleshooting-deployment-7f5c7fb775-6xmjz    Pulling image "starkfell/k8s-jumpbox"
-15m         Normal   Pulled              pod/troubleshooting-deployment-7f5c7fb775-6xmjz    Successfully pulled image "starkfell/k8s-jumpbox"
-15m         Normal   Created             pod/troubleshooting-deployment-7f5c7fb775-6xmjz    Created container troubleshooting
-15m         Normal   Started             pod/troubleshooting-deployment-7f5c7fb775-6xmjz    Started container troubleshooting
-16m         Normal   Killing             pod/troubleshooting-deployment-7f5c7fb775-ng6zg    Stopping container troubleshooting
-15m         Normal   SuccessfulCreate    replicaset/troubleshooting-deployment-7f5c7fb775   Created pod: troubleshooting-deployment-7f5c7fb775-6xmjz
-15m         Normal   ScalingReplicaSet   deployment/troubleshooting-deployment              Scaled up replica set troubleshooting-deployment-7f5c7fb775 to 1
+```
+LAST SEEN   TYPE     REASON      OBJECT                              MESSAGE
+15m         Normal   Pulled      pod/...                             Successfully pulled image
+15m         Normal   Created     pod/...                             Created container
+16m         Normal   Killing     pod/...                             Stopping container
 ```
 
-</br>
+Use events first — they often tell you exactly what's wrong.
 
-## Checking the Logs on a Pod
+---
 
-When troubleshooting Applications running in Kubernetes, I often have at least two SSH Sessions open, one for watching log output from a Pod and one for running queries against the Pod.
+# Section 2: Checking the Logs of a Pod
 
-Pull up the existing Pods in your K8s Cluster running under namespace **kube-system**
+Logs allow you to see application-level issues such as:
+
+* CrashLoopBackOff
+* Misconfigured environment variables
+* Database connection failures
+* Application code errors
+
+### Step 1: List System Pods Example (kube-system)
 
 ```bash
 kubectl get po -n kube-system
 ```
 
-You should get back something similar.
-
-```console
-NAME                                            READY   STATUS    RESTARTS   AGE
-azure-cni-networkmonitor-v655g                  1/1     Running   0          37d
-azure-ip-masq-agent-4c8s4                       1/1     Running   0          37d
-blobfuse-flexvol-installer-b774h                1/1     Running   0          37d
-coredns-7f8646d79b-wxvtz                        1/1     Running   0          37d
-keyvault-flexvolume-2n7fj                       1/1     Running   0          37d
-keyvault-flexvolume-4gvsh                       1/1     Running   0          37d
-kube-addon-manager-k8s-master-11223344-0        1/1     Running   0          37d
-kube-apiserver-k8s-master-11223344-0            1/1     Running   0          37d
-kube-controller-manager-k8s-master-11223344-0   1/1     Running   0          37d
-kube-proxy-7wct2                                1/1     Running   0          37d
-kube-proxy-ctl8h                                1/1     Running   0          37d
-kube-scheduler-k8s-master-11223344-0            1/1     Running   0          37d
-kubernetes-dashboard-66dd8b8df7-9pqnj           1/1     Running   0          37d
-metrics-server-864ffbc5c-5xhft                  1/1     Running   0          37d
-```
-
-Run the following command to retrieve the current logs of **kube-apiserver-k8s-master-11223344-0**.
+### Step 2: Pull Logs From kube-apiserver Pod
 
 ```bash
 kubectl logs kube-apiserver-k8s-master-11223344-0 -n kube-system
 ```
 
-You screen will be inundated without for a few seconds but will eventually finish.
+This prints **all** logs — overwhelming on busy clusters.
 
-In order to reduce the amount of output to something more manageable, run the following command to output the last 10 lines from the logs.
+### Step 3: Show Only Last 10 Lines
 
 ```bash
 kubectl logs kube-apiserver-k8s-master-11223344-0 --tail=10 -n kube-system
 ```
 
-The output you get back should be much more readable.
-
-Finally, we can modify the command again in order to continuously watch the logs of the Pod, but only starting from the last 10 lines of log output by running the following command.
+### Step 4: Live-Follow Logs (Stream)
 
 ```bash
 kubectl logs kube-apiserver-k8s-master-11223344-0 --tail=10 -n kube-system -f
 ```
 
-The output of the logs will run as a continuous stream to your screen until you hit **CTRL + C**.
+Press **CTRL+C** to stop streaming.
 
-</br>
+---
 
-## Retrieving the IP Address of a Pod
+### CKAD Connection
 
-To quickly pull up the IP Address of a Pod, run the following command
+You must master:
+
+* `kubectl logs <pod>`
+* `--container` (when multiple containers exist)
+* `-f` (live troubleshooting)
+* Using logs + events together to pinpoint failures
+
+This is one of the **most common CKAD troubleshooting tasks**.
+
+---
+
+# Section 3: Retrieving Pod IP Addresses
+
+Pod IPs are needed for:
+
+* Debugging inter-Pod networking
+* Testing Service routing
+* Diagnosing network policy issues
+* Understanding Pod placement
+
+### Step 1: Get IP of a Specific Pod
 
 ```bash
 kubectl get po troubleshooting-deployment-66cb5b7547-b9wgk -o wide
 ```
 
-You should get back similar output.
+Example:
 
-```console
-NAME                                          READY   STATUS    RESTARTS   AGE   IP             NODE                        NOMINATED NODE   READINESS GATES
-troubleshooting-deployment-7f5c7fb775-6xmjz   1/1     Running   0          25m   10.167.42.16   k8s-linuxpool1-15336332-0   <none>           <none>
+```
+NAME        READY  STATUS  ...  IP            NODE
+troubleshooting...         10.167.42.16  k8s-linuxpool1...
 ```
 
-</br>
-
-If you are troubleshooting network connectivity issues with a Kubernetes Cluster running in a custom VNet, having a quick way to pull up the IP Addresses of all Pods running in the cluster can be quite useful.
-
-Use the following command to list the IP Addresses of each Pod on the Kubernetes Cluster in every namespace.
+### Step 2: View IPs for All Pods Across All Namespaces
 
 ```bash
 kubectl get pods --all-namespaces -o wide
 ```
 
-</br>
+This is extremely useful when checking network reachability.
 
-## Connecting to a Pod
+---
 
-At some point you are going to have to connect directly to a Pod to troubleshoot it. Run the following command to connect to a Pod and pull up a bash prompt.
+# Section 4: Connecting to a Pod (Exec Into It)
+
+Sometimes you must go inside the Pod to debug:
+
+* Confirm env variables
+* Inspect filesystem contents
+* Run commands or curl
+* Check config files
+* Test network tools
+
+### Step 1: Connect Using bash (Preferred)
 
 ```bash
 kubectl exec -ti troubleshooting-deployment-7f5c7fb775-6xmjz -- /bin/bash
 ```
 
-> NOTE: It's entirely possible that **bash** won't be available on the Pod so you'll have to use **/bin/sh** instead.
+If bash is unavailable:
 
-In order to disconnect from the Pod, type **exit**
+```bash
+kubectl exec -ti troubleshooting-deployment-7f5c7fb775-6xmjz -- /bin/sh
+```
 
-</br>
+### Step 2: Exit the Pod
+
+```bash
+exit
+```
+
+---
+
+# Section 5: Things to Consider (Troubleshooting Mindset)
+
+When debugging any workload, consider:
+
+### ✔️ Is the image correct?
+
+(check events for pull failures)
+
+### ✔️ Is the container starting or crashing?
+
+(look for CrashLoopBackOff)
+
+### ✔️ Are environment variables correct?
+
+(exec into Pod and inspect)
+
+### ✔️ Are Services or DNS misconfigured?
+
+(test via curl inside Pod)
+
+### ✔️ Is network routing OK?
+
+(test Pod → Pod using Pod IPs)
+
+### ✔️ Are volume mounts available?
+
+(check describe → “Mount failed”)
+
+### ✔️ Do readiness or liveness probes fail?
+
+(describe Pod shows probe failures)
+
+---
+
+# Conclusion
+
+Troubleshooting is the most important operational skill you can master in Kubernetes.
+Using **kubectl describe**, **kubectl logs**, **kubectl exec**, and **kubectl get** effectively allows you to resolve nearly any cluster-level or application-level issue.
+
+This lab builds real confidence for both CKAD and real-world production debugging.
+
+---
