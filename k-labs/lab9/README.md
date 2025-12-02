@@ -254,7 +254,7 @@ kubectl apply -f kubia-blue-rc.yaml
 ```
 
 ### Step 1A: Edit Ingress Host
-* Edit the file *kubia-rb-ingress.yaml*
+* Edit the file *kubia-rb-ingress-updated.yaml*
 * Change the XX to your student number
 
 Edit:
