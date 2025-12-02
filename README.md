@@ -54,6 +54,8 @@ ssh droot@ssh.stuXX.steven.asia
 
 ---
 
+
+
 ### 👥 Student-to-Cluster Mapping
 
 | Student No  | SSH Host                        | Assigned Student   |
@@ -72,6 +74,20 @@ ssh droot@ssh.stuXX.steven.asia
 Each jumphost is isolated, and you’ll have full `sudo` access via the `droot` account to complete the labs in this repository.
 
 --- 
+
+### 🚀 Git Clone
+
+You Need to clone this repo to your assigned SSH jump machine, so you can access the kubernetes manifest file
+
+> once you able to access the ssh, please run this command to clone the repo
+
+```bash
+git clone https://github.com/stv707/age_of_containers.git
+````
+
+
+---
+
 
 ## 🚀 Lab Setup overview 
 
