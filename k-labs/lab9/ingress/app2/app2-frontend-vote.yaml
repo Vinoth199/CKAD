@@ -22,7 +22,7 @@ spec:
         "kubernetes.io/os": linux
       containers:
       - name: app2-frontend-vote
-        image: stv707/voteapp:v1
+        image: stv707/voteapp:v2
         ports:
         - containerPort: 80
         resources:
