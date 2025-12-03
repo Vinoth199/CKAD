@@ -436,27 +436,7 @@ containerSecurityContext:
 ## @param livenessProbe.failureThreshold Failure threshold for livenessProbe
 ## @param livenessProbe.successThreshold Success threshold for livenessProbe
 ##
-livenessProbe:
-  enabled: true
-  httpGet:
-    path: /wp-admin/install.php
-    port: '{{ .Values.wordpressScheme }}'
-    scheme: '{{ .Values.wordpressScheme | upper }}'
-    ## If using an HTTPS-terminating load-balancer, the probes may need to behave
-    ## like the balancer to prevent HTTP 302 responses. According to the Kubernetes
-    ## docs, 302 should be considered "successful", but this issue on GitHub
-    ## (https://github.com/kubernetes/kubernetes/issues/47893) shows that it isn't.
-    ## E.g.
-    ## httpHeaders:
-    ## - name: X-Forwarded-Proto
-    ##   value: https
-    ##
-    httpHeaders: []
-  initialDelaySeconds: 120
-  periodSeconds: 10
-  timeoutSeconds: 5
-  failureThreshold: 6
-  successThreshold: 1
+
 ## @param readinessProbe.enabled Enable readinessProbe on WordPress containers
 ## @skip readinessProbe.httpGet
 ## @param readinessProbe.initialDelaySeconds Initial delay seconds for readinessProbe
