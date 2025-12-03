@@ -148,7 +148,20 @@ http://wordpress.apps.stuXX.steven.asia
 ```
 >> replace XX with your student number 
 
-You should see the WordPress installation screen.
+You should see the WordPress webpage screen.
+
+
+Open another tab and access the admin page: 
+```
+http://wordpress.apps.stuXX.steven.asia/wp-admin
+```
+>> access with user *admin*
+
+>> track password via this command :
+
+>> *kubectl get secret --namespace default my-wordpress -o jsonpath="{.data.wordpress-password}" | base64 -d* 
+
+
 
 ---
 
