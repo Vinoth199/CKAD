@@ -144,8 +144,9 @@ You should see:
 Open your browser and navigate to:
 
 ```
-http://kub7.app.stuXX.steven.asia
+http://wordpress.apps.stuXX.steven.asia
 ```
+>> replace XX with your student number 
 
 You should see the WordPress installation screen.
 
