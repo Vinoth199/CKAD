@@ -55,10 +55,10 @@ vim values-wordpress.yaml
 2. Go to **line ~615** and update:
 
 ```
-host: kub7.stuXXX.trainocate.cloud
+host: kub7.app.stuXX.steven.asia
 ```
 
-Replace `stuXXX` with your assigned student number.
+Replace `stuXX` with your assigned student number.
 
 This ensures your Ingress routes traffic to your WordPress instance.
 
@@ -144,7 +144,7 @@ You should see:
 Open your browser and navigate to:
 
 ```
-http://kub7.stuXXX.trainocate.cloud
+http://kub7.app.stuXX.steven.asia
 ```
 
 You should see the WordPress installation screen.
