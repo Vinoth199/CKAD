@@ -55,7 +55,7 @@ vim values-wordpress.yaml
 2. Go to **line ~554** and update:
 
 ```
-host: kub7.app.stuXX.steven.asia
+host: wordpress.apps.stuXX.steven.asia
 ```
 
 Replace `stuXX` with your assigned student number.
