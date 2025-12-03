@@ -137,8 +137,8 @@ kubectl exec -it jump1 -- sh
 4. **Inspect volume mounts inside container.**
 
 ```bash
-kubectl exec fortune-configmap-volume -c web-server -- ls /etc/nginx/conf.d
-kubectl exec fortune-configmap-volume -c web-server -- ls /tmp/whole-fortune-config-volume
+kubectl exec fortune-configmap-volume-pod -c web-server -- ls /etc/nginx/conf.d
+kubectl exec fortune-configmap-volume-pod -c web-server -- ls /tmp/whole-fortune-config-volume
 ```
 
 ---
