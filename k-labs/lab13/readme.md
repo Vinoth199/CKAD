@@ -52,7 +52,7 @@ Because WordPress will be exposed through an **Ingress**, you must update the ho
 vim values-wordpress.yaml
 ```
 
-2. Go to **line ~615** and update:
+2. Go to **line ~554** and update:
 
 ```
 host: kub7.app.stuXX.steven.asia
