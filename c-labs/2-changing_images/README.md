@@ -59,8 +59,8 @@ A `Dockerfile` is a simple text file that contains the step-by-step instructions
    # First, update the package lists
    RUN apt-get update
    
-   # Then, install curl. The '-y' flag auto-confirms the installation.
-   RUN apt-get install -y curl
+   # Then, install ping. The '-y' flag auto-confirms the installation.
+   RUN apt-get install -y iputils-ping
    ```
 
    * **`FROM`**: Specifies the base image to build upon. Every `Dockerfile` must start with `FROM`.
@@ -115,10 +115,10 @@ Let's verify that our change worked.
 
    ```bash
    # Inside the container
-   root@f1e2d3c4b5a6:/# which curl
-   /usr/bin/curl
+   root@f1e2d3c4b5a6:/# which ping
+   /usr/bin/ping
    
-   root@f1e2d3c4b5a6:/# curl --version
+   root@f1e2d3c4b5a6:/# ping --version
    curl 7.81.0 ...
    
    root@f1e2d3c4b5a6:/# exit
@@ -153,7 +153,7 @@ A key best practice in Docker is to minimize image size for faster downloads and
    # Combine update, install, and cleanup into a single RUN command
    # '--no-install-recommends' helps keep image size down by avoiding non-essential packages
    RUN apt-get update && \
-       apt-get install -y --no-install-recommends curl && \
+       apt-get install -y --no-install-recommends iputils-ping && \
        rm -rf /var/lib/apt/lists/*
    ```
 
@@ -171,7 +171,7 @@ A key best practice in Docker is to minimize image size for faster downloads and
    ```
 
 3. **Compare image sizes.**
-   Now, check your images. You should observe that the `2.0-optimized` version is smaller than the `1.0` version, even though it contains the same `curl` utility.
+   Now, check your images. You should observe that the `2.0-optimized` version is smaller than the `1.0` version, even though it contains the same `ping` utility.
 
    ```
    $ docker images
