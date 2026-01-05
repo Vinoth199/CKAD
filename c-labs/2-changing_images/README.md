@@ -35,7 +35,7 @@ While this works, it's a **major anti-pattern**.
 
 ### Step 2: The "Declarative" Way - Building with a Dockerfile (Original)
 
-A `Dockerfile` is a simple text file that contains the step-by-step instructions for building a container image. It is your recipe. Let's create a custom `nginx` image that includes the `curl` utility, a common tool for testing network connectivity.
+A `Dockerfile` is a simple text file that contains the step-by-step instructions for building a container image. It is your recipe. Let's create a custom `nginx` image that includes the `ping` utility, a common tool for testing network connectivity.
 
 1. **Create a project directory.**
    Every image build should start in its own clean directory.
@@ -91,7 +91,7 @@ A `Dockerfile` is a simple text file that contains the step-by-step instructions
    nginx               1.25.5      a29b0348a97c    2 weeks ago          188MB
    ```
 
-   Notice the size is slightly larger because we added `curl`.
+   Notice the size is slightly larger because we added `ping`.
 
 ---
 
@@ -105,26 +105,27 @@ Let's verify that our change worked.
    docker run -d --name my-test-server my-custom-nginx:1.0
    ```
 
-2. **Exec into the container and test for `curl`.**
+2. **Exec into the container and test for `ping`.**
 
    ```bash
    docker exec -it my-test-server /bin/bash
    ```
 
-   Once inside the container's shell, try to use `curl`.
+   Once inside the container's shell, try to use `ping`.
 
    ```bash
    # Inside the container
    root@f1e2d3c4b5a6:/# which ping
    /usr/bin/ping
    
-   root@f1e2d3c4b5a6:/# ping --version
-   curl 7.81.0 ...
+   root@f1e2d3c4b5a6:/# ping -V
+
+   root@f1e2d3c4b5a6:/# ping -c4 www.google.com
    
    root@f1e2d3c4b5a6:/# exit
    ```
 
-   Success! The `curl` command is now part of our image.
+   Success! The `ping` command is now part of our image.
 
 3. **Clean up.**
 
