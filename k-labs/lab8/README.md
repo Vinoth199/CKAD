@@ -179,9 +179,13 @@ kubectl get pods -L app
 
 1. **Edit the RC.**
 
+>> you may need to set ``sh export KUBE_EDITOR="nano"``
+
 ```bash
 kubectl edit rc kubiarc
 ```
+
+
 
 → Change image to:
 
@@ -195,7 +199,7 @@ stv707/kubia:latest
 kubectl describe pod kubiarc-xxx
 ```
 
-This verifies the controller rolled out Pods using the updated image.
+The RC Controller may not roll out new image, you need to delete the old pod to start new pod with new image
 
 ---
 
