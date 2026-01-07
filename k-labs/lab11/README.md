@@ -325,9 +325,9 @@ kubectl get pod | grep cloud-app
 2. **Create new Pod using same PVC.**
 
 ```bash
-kubectl apply -f cloud-pod-pvc-2.yaml
+kubectl apply -f cloud-pod-pvc.yaml
 kubectl get pod | grep cloud
-kubectl describe pod cloud-app2
+kubectl describe pod cloud-app
 ```
 
 ---
@@ -340,6 +340,14 @@ kubectl get pod | grep cloud
 kubectl get pv
 kubectl get pvc
 ```
+
+# Create additional POD to bind pvc2 ( 4GB )
+```bash
+kubectl apply -f cloud-pod-pvc-2.yaml
+kubectl get pv
+kubectl get pvc
+```
+
 
 ### Test inside new Pod
 
@@ -355,6 +363,7 @@ kubectl exec -it cloud-app2 -- sh
 # Step 6: Cleanup
 
 ```bash
+kubectl delete -f cloud-pod-pvc.yaml
 kubectl delete -f cloud-pod-pvc-2.yaml
 kubectl get pvc
 
