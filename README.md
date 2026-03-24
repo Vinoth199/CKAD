@@ -78,18 +78,13 @@ Steps:
 | Student No | SSH Host                         | Assigned Student |
 |-----------|----------------------------------|------------------|
 | stu01     | `droot@ssh.stu01.steven.asia`    | Steven (Instructor) |
-| stu02     | `droot@ssh.stu02.steven.asia`    | Ahmad Asyraf Bin Aminuddin |
-| stu03     | `droot@ssh.stu03.steven.asia`    | Bala Sri Bindu Yarra |
-| stu04     | `droot@ssh.stu04.steven.asia`    | Gouru Ramesh Gouru |
-| stu05     | `droot@ssh.stu05.steven.asia`    | Mohd Arif Bin Omar |
-| stu06     | `droot@ssh.stu06.steven.asia`    | Narsing Rao Vakiti |
-| stu07     | `droot@ssh.stu07.steven.asia`    | Pramod Patil |
-| stu08     | `droot@ssh.stu08.steven.asia`    | Ravichandran Aadithyan |
-| stu09     | `droot@ssh.stu09.steven.asia`    | Sate Planillo Patenia |
-| stu10     | `droot@ssh.stu10.steven.asia`    | Sreenivas Neelakandan |
-| stu11     | `droot@ssh.stu11.steven.asia`    | Syazwani Binti Mustafa |
-| stu12     | `droot@ssh.stu12.steven.asia`    | Vigneshwaran Natarajan |
-| stu13     | `droot@ssh.stu13.steven.asia`    | Vishal Kathuria |
+| stu02     | `droot@ssh.stu02.steven.asia`    | Han Su Teng |
+| stu03     | `droot@ssh.stu03.steven.asia`    | Nalinah A/P Rajamohan |
+| stu04     | `droot@ssh.stu04.steven.asia`    | Naredla Rajasekhar Reddy |
+| stu05     | `droot@ssh.stu05.steven.asia`    | Prabakaran Ramar |
+| stu06     | `droot@ssh.stu06.steven.asia`    | Tan Mui Fern |
+| stu07     | `droot@ssh.stu07.steven.asia`    | Vigneshwaran Rajendran |
+| stu08     | `droot@ssh.stu08.steven.asia`    | Yuvaraj Ganesan |
 
 ---
 
