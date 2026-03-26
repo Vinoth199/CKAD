@@ -80,7 +80,7 @@ Steps:
 | stu01     | `droot@ssh.stu01.steven.asia`    | Steven (Instructor) |
 | stu02     | `droot@ssh.stu02.steven.asia`    | Han Su Teng |
 | stu03     | `droot@ssh.stu03.steven.asia`    | Nalinah A/P Rajamohan |
-| stu04     | `droot@ssh.stu04.steven.asia`    | Naredla Rajasekhar Reddy |
+| ~~stu04~~     | ~~`droot@ssh.stu04.steven.asia`~~    | ~~Naredla Rajasekhar Reddy~~ |
 | stu05     | `droot@ssh.stu05.steven.asia`    | Prabakaran Ramar |
 | stu06     | `droot@ssh.stu06.steven.asia`    | Tan Mui Fern |
 | stu07     | `droot@ssh.stu07.steven.asia`    | Vigneshwaran Rajendran |
